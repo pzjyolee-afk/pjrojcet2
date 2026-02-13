@@ -1,0 +1,359 @@
+/* ===== YueLee 3D展示 - 全局样式 ===== */
+
+/* 基础重置 */
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Noto Sans JP', 'Microsoft YaHei', sans-serif;
+    background: #0a0c15;
+    color: white;
+}
+
+/* ----- 加载画面 ----- */
+#loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #0a0c15;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: opacity 0.8s ease;
+}
+
+.loader {
+    width: 60px;
+    height: 60px;
+    border: 3px solid rgba(255,215,0,0.3);
+    border-top: 3px solid #ffd700;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ----- 头部 ----- */
+#header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+    pointer-events: none;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: #ffd700;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(255,215,0,0.3);
+}
+
+.logo span {
+    color: white;
+    font-weight: 300;
+}
+
+/* ----- 产品卡片面板 - 初始隐藏 ----- */
+#product-panel {
+    position: absolute;
+    bottom: 30px;
+    left: 0;
+    right: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    z-index: 150;
+    pointer-events: none;
+    flex-wrap: wrap;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.product-card {
+    background: rgba(18, 25, 35, 0.85);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    padding: 20px;
+    width: 260px;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: all 0.3s ease;
+    pointer-events: auto;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+    opacity: 1;
+    transform: scale(1);
+    display: block;
+}
+
+.product-card:hover {
+    background: rgba(25, 35, 45, 0.95);
+    border-color: rgba(255,215,0,0.5);
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.product-card.active {
+    border: 2px solid #ffd700;
+    background: rgba(30, 40, 50, 0.95);
+    box-shadow: 0 0 30px rgba(255,215,0,0.2);
+}
+
+.product-category {
+    font-size: 12px;
+    color: #ffd700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.product-name {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: white;
+}
+
+.product-price {
+    font-size: 24px;
+    font-weight: 700;
+    color: #ffd700;
+    margin-bottom: 12px;
+}
+
+.product-price small {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    font-weight: 400;
+}
+
+.product-spec {
+    font-size: 13px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.6;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 12px;
+    margin-top: 8px;
+}
+
+.spec-item {
+    display: flex;
+    justify-content: space-between;
+}
+
+/* ----- 详细参数面板 ----- */
+#parameter-panel {
+    position: absolute;
+    top: 100px;
+    right: 30px;
+    width: 380px;
+    background: rgba(18, 25, 35, 0.95);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: 28px;
+    color: white;
+    border: 1px solid rgba(255,215,0,0.4);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease;
+    z-index: 200;
+    transform: translateX(30px);
+    pointer-events: auto;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+#parameter-panel.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    border-bottom: 1px solid rgba(255,215,0,0.3);
+    padding-bottom: 16px;
+    position: sticky;
+    top: 0;
+    background: rgba(18,25,35,0.95);
+    z-index: 10;
+}
+
+.panel-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffd700;
+}
+
+.close-btn {
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 20px;
+}
+
+.close-btn:hover {
+    background: rgba(255,215,0,0.3);
+    color: #ffd700;
+    transform: rotate(90deg);
+}
+
+.spec-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.spec-card {
+    background: rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 14px;
+}
+
+.spec-label {
+    color: rgba(255,255,255,0.6);
+    font-size: 11px;
+    margin-bottom: 4px;
+}
+
+.spec-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    word-break: break-word;
+}
+
+.spec-value em {
+    color: #ffd700;
+    font-style: normal;
+}
+
+.spec-description {
+    background: rgba(0,0,0,0.3);
+    padding: 18px;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.9);
+    border-left: 4px solid #ffd700;
+    margin-top: 10px;
+}
+
+/* ----- 提示文字 ----- */
+#hint {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(5px);
+    padding: 12px 28px;
+    border-radius: 40px;
+    color: white;
+    font-size: 14px;
+    border: 1px solid rgba(255,215,0,0.3);
+    z-index: 180;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.hint-icon {
+    color: #ffd700;
+    margin-right: 8px;
+}
+
+/* ----- 品牌水印 ----- */
+.brand-watermark {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    color: rgba(255,255,255,0.1);
+    font-size: 12px;
+    letter-spacing: 4px;
+    writing-mode: vertical-rl;
+    z-index: 50;
+    pointer-events: none;
+}
+
+/* ----- 滚动条 ----- */
+#parameter-panel::-webkit-scrollbar {
+    width: 6px;
+}
+
+#parameter-panel::-webkit-scrollbar-track {
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+}
+
+#parameter-panel::-webkit-scrollbar-thumb {
+    background: rgba(255,215,0,0.3);
+    border-radius: 10px;
+}
+
+#parameter-panel::-webkit-scrollbar-thumb:hover {
+    background: rgba(255,215,0,0.5);
+}
+
+/* ----- 响应式设计（移动端）----- */
+@media (max-width: 1000px) {
+    #product-panel {
+        flex-direction: column;
+        align-items: center;
+        bottom: 80px;
+        left: 0;
+        right: 0;
+        padding: 0 15px;
+    }
+    .product-card {
+        width: 100%;
+        max-width: 320px;
+    }
+    #parameter-panel {
+        top: auto;
+        bottom: 30px;
+        right: 20px;
+        left: 20px;
+        width: auto;
+        max-height: 70vh;
+    }
+    #hint {
+        white-space: normal;
+        text-align: center;
+        bottom: 20px;
+        font-size: 12px;
+        padding: 10px 20px;
+    }
+    .brand-watermark {
+        display: none;
+    }
+}
